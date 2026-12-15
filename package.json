@@ -1,0 +1,32 @@
+{
+  "name": "aiboom-discord-bot",
+  "version": "1.0.0",
+  "description": "Official aiboom AI Studio Discord Bot — quote-confirmed MCP generation (billed in MCP credits) across 10 curated models from aiboom's 59-model studio (Web Club $9/mo API+20% on aiboom.ai).",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "register": "node src/registerCommands.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "aiboom",
+    "mcp",
+    "ai-video",
+    "ai-image",
+    "suno",
+    "kling",
+    "happywan",
+    "vivix"
+  ],
+  "license": "MIT",
+  "homepage": "https://aiboom.ai",
+  "optionalDependencies": {
+    "pg": "^8.13.0"
+  }
+}
