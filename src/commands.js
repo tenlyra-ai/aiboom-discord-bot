@@ -7,16 +7,16 @@ export const MCP_SETUP_URL = 'https://aiboom.ai/?utm_source=discord&utm_medium=b
 const DISCORD_BUTTON_URL_MAX = 512;
 
 export const IMAGE_MODELS = Object.freeze([
-  { name: 'Nano Banana 3 (2K · $0.076 Web Club)', value: 'nano_banana_3', label: 'Nano Banana 3' },
-  { name: 'Nano Banana Pro (2K · $0.11 Web Club)', value: 'nano_banana_pro', label: 'Nano Banana Pro' },
-  { name: 'Seedream 5.5 (2K · $0.038 Web Club)', value: 'seedream_55', label: 'Seedream 5.5' },
-  { name: 'FLUX 3.1 (2K · $0.072 Web Club)', value: 'flux31', label: 'FLUX 3.1' },
-  { name: 'FLUX 3 Klein (2K · $0.015 Web Club)', value: 'flux3_klein', label: 'FLUX 3 Klein' },
+  { name: 'Nano Banana 3 (2K · $0.085 Web Club)', value: 'nano_banana_3', label: 'Nano Banana 3' },
+  { name: 'Nano Banana Pro (2K · $0.12 Web Club)', value: 'nano_banana_pro', label: 'Nano Banana Pro' },
+  { name: 'Seedream 5.5 (2K · $0.043 Web Club)', value: 'seedream_55', label: 'Seedream 5.5' },
+  { name: 'FLUX 3.1 (2K · $0.081 Web Club)', value: 'flux31', label: 'FLUX 3.1' },
+  { name: 'FLUX 3 Klein (2K · $0.017 Web Club)', value: 'flux3_klein', label: 'FLUX 3 Klein' },
 ]);
 
 export const VIDEO_MODELS = Object.freeze([
   {
-    name: 'Vivix W1.2 (5-15s · $0.06 Web Club)',
+    name: 'Vivix W1.2 (5-15s · $0.068 Web Club)',
     value: 'vivix_w12',
     label: 'Vivix W1.2',
     defaultSeconds: 5,
@@ -27,7 +27,7 @@ export const VIDEO_MODELS = Object.freeze([
     maxPrompt: 4000,
   },
   {
-    name: 'Kling 4.5 Preview (3-45s · $0.29 Web Club)',
+    name: 'Kling 4.5 Preview (3-45s · $0.33 Web Club)',
     value: 'kling45',
     label: 'Kling 4.5 Preview',
     defaultSeconds: 5,
@@ -38,7 +38,7 @@ export const VIDEO_MODELS = Object.freeze([
     maxPrompt: 2500,
   },
   {
-    name: 'HappyWan (2-45s · $0.60 Web Club)',
+    name: 'HappyWan (2-45s · $0.68 Web Club)',
     value: 'happywan',
     label: 'HappyWan',
     defaultSeconds: 5,
@@ -49,7 +49,7 @@ export const VIDEO_MODELS = Object.freeze([
     maxPrompt: 2500,
   },
   {
-    name: 'MAGI-2 (4-30s · $0.53 Web Club)',
+    name: 'MAGI-2 (4-30s · $0.59 Web Club)',
     value: 'magi2',
     label: 'MAGI-2',
     defaultSeconds: 5,
@@ -173,7 +173,7 @@ export const DISCORD_COMMANDS = Object.freeze([
   },
   {
     name: 'aiboom-prices',
-    description: 'Show aiboom Web Wholesale Club prices (59 AI models at API+20%) vs Higgsfield Plus',
+    description: 'Show aiboom Web Wholesale Club prices (59 AI models, 60-80% off) vs Higgsfield Plus',
     dm_permission: true,
     options: [
       {
@@ -268,7 +268,7 @@ export function buildViralFooter({ creditsSpent, webClubUsd = null, modelCount =
   const creditPart = Number.isFinite(Number(creditsSpent)) ? `${creditsSpent} cr MCP` : 'MCP';
   const clubText = formatUsd(webClubUsd);
   const costPart = clubText ? `${creditPart} · Web Club ${clubText}` : creditPart;
-  return `Made on aiboom.ai · ${costPart} · ${modelCount} AI models at API+20%`;
+  return `Made on aiboom.ai · ${costPart} · ${modelCount} AI models (Wholesale Club)`;
 }
 
 export function buildGenerationEmbed({
@@ -399,7 +399,7 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
     {
       name: 'Web Wholesale Club vs Higgsfield Plans',
       value: [
-        `**aiboom Wholesale Club:** **$9/mo** ($5.75/mo annual) · **API + 20%** on all **${totalModels} models** · 45 free signup credits`,
+        `**aiboom Wholesale Club:** **$9/mo** ($5.75/mo annual) · **60–80% off retail** on all **${totalModels} models** · 45 free signup credits`,
         '**Higgsfield:** Starter starts at **$19/mo** (limited tier); **Plus is $59/mo**',
         '*Note: Discord MCP commands bill in aiboom credits and show exact quote credits before confirmation.*',
       ].join('\n'),
@@ -411,11 +411,11 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
     fields.push({
       name: `Video Models (${counts.video || 29} on aiboom.ai · 4 in Discord)`,
       value: [
-        lineOf('vivix_w12', 'Vivix W1.2 (5s 720p)', '$0.06', '$0.11'),
-        lineOf('kling45', 'Kling 4.5 Preview (5s 480p)', '$0.29', '$0.54'),
-        lineOf('happywan', 'HappyWan (5s 720p)', '$0.60', '$1.10'),
-        lineOf('magi2', 'MAGI-2 (5s 1080p)', '$0.53', '$0.97'),
-        lineOf('veo31_lite', 'Veo 3.1 Lite (8s 720p)', '$0.18', '$0.33'),
+        lineOf('vivix_w12', 'Vivix W1.2 (5s 720p)', '$0.068', '$0.11'),
+        lineOf('kling45', 'Kling 4.5 Preview (5s 480p)', '$0.33', '$0.54'),
+        lineOf('happywan', 'HappyWan (5s 720p)', '$0.68', '$1.10'),
+        lineOf('magi2', 'MAGI-2 (5s 1080p)', '$0.59', '$0.97'),
+        lineOf('veo31_lite', 'Veo 3.1 Lite (8s 720p)', '$0.20', '$0.33'),
       ].join('\n'),
       inline: false,
     });
@@ -425,11 +425,11 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
     fields.push({
       name: `Image Models (${counts.photo || 27} on aiboom.ai · 5 in Discord)`,
       value: [
-        lineOf('nano_banana_3', 'Nano Banana 3 (2K)', '$0.076', '$0.14'),
-        lineOf('nano_banana_pro', 'Nano Banana Pro (2K)', '$0.11', '$0.20'),
-        lineOf('seedream_55', 'Seedream 5.5 (2K)', '$0.038', '$0.069'),
-        lineOf('flux31', 'FLUX 3.1 (2K)', '$0.072', '$0.13'),
-        lineOf('flux3_klein', 'FLUX 3 Klein (2K)', '$0.015', '$0.028'),
+        lineOf('nano_banana_3', 'Nano Banana 3 (2K)', '$0.085', '$0.14'),
+        lineOf('nano_banana_pro', 'Nano Banana Pro (2K)', '$0.12', '$0.20'),
+        lineOf('seedream_55', 'Seedream 5.5 (2K)', '$0.043', '$0.069'),
+        lineOf('flux31', 'FLUX 3.1 (2K)', '$0.081', '$0.13'),
+        lineOf('flux3_klein', 'FLUX 3 Klein (2K)', '$0.017', '$0.028'),
       ].join('\n'),
       inline: false,
     });
@@ -439,9 +439,9 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
     fields.push({
       name: `Audio & Upscale (${counts.audioTools || 3} on aiboom.ai · Suno V6 in Discord)`,
       value: [
-        lineOf('suno-v6', 'Suno V6 (2 tracks)', '$0.072', '$0.13'),
-        lineOf('seed_audio_15', 'Seed Audio 1.5 (10s dub)', '$0.12', '$0.22'),
-        lineOf('image_upscale', '4K Photo Upscale', '$0.012', '$0.022'),
+        lineOf('suno-v6', 'Suno V6 (2 tracks)', '$0.081', '$0.13'),
+        lineOf('seed_audio_15', 'Seed Audio 1.5 (10s dub)', '$0.135', '$0.22'),
+        lineOf('image_upscale', '4K Photo Upscale', '$0.014', '$0.022'),
       ].join('\n'),
       inline: false,
     });
@@ -453,11 +453,11 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
 
   const embed = {
     title: `aiboom Web Wholesale Pricing · ${totalModels} AI Models`,
-    description: 'Wholesale Club on web charges **direct API cost × 1.20** with zero hidden credit burn. Connect privately via `/aiboom-connect`.',
+    description: 'Wholesale Club on web offers **60–80% cheaper wholesale rates** with zero expiring credits. Connect privately via `/aiboom-connect`.',
     color: 0x111827,
     fields: fields.map((f) => ({ ...f, value: String(f.value ?? '').slice(0, 1024) })),
     footer: {
-      text: `${sourceLabel} · ${totalModels} AI models at API+20%`,
+      text: `${sourceLabel} · ${totalModels} AI models (Wholesale Club)`,
     },
     timestamp: pricesData?.updatedAt || new Date().toISOString(),
   };

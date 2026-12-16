@@ -418,7 +418,7 @@ describe('aiboom-discord-bot slash commands, two-step confirmation & embed limit
     assert.deepEqual(mcpCalls.map((c) => c.name), ['quote', 'start', 'status', 'status']);
     const pub = followUps[1];
     assert.equal(pub.flags, undefined);
-    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.06 · 59 AI models at API+20%');
+    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 59 AI models (Wholesale Club)');
     assert.equal(pub.components[0].components[0].url, TRY_FREE_URL);
   });
 
@@ -441,7 +441,7 @@ describe('aiboom-discord-bot slash commands, two-step confirmation & embed limit
     assert.equal(built.overflowMessages[1].includes(long2), true);
     assert.ok(built.overflowMessages.every((m) => m.length <= 2000));
     assert.equal(built.components[0].components.length, 1);
-    assert.equal(lookupExactWebClubUsd(FALLBACK_PRICES_SNAPSHOT, { modelId: 'vivix_w12', seconds: 5, resolution: '720p', refCount: 1 }), 0.096);
+    assert.equal(lookupExactWebClubUsd(FALLBACK_PRICES_SNAPSHOT, { modelId: 'vivix_w12', seconds: 5, resolution: '720p', refCount: 1 }), 0.108);
 
     // Multi-asset video: 2nd 1,990-char signed URL MUST NOT be dropped — routed intact into overflowAttachments!
     const veryLong = `https://media.getaireels.com/v/vid2.mp4?sig=${'z'.repeat(1946)}`;

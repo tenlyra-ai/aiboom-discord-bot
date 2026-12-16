@@ -3,16 +3,16 @@
 Generate AI video, 2K images, and Suno V6 music directly in Discord using **10 curated flagship models** from aiboom's **59-model** catalog ([aiboom.ai](https://aiboom.ai/?utm_source=discord&utm_medium=bot)).
 
 Every generation requires **explicit two-step quote confirmation** (ephemeral MCP credit quote -> user clicks **Confirm & Generate**), then posts the finished showcase publicly with a viral footer:
-> `Made on aiboom.ai · 25 cr MCP · Web Club $0.06 · 59 AI models at API+20%`
+> `Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 59 AI models (Wholesale Club)`
 > + interactive **[Try Free (45 Credits)]** button.
 
 ## Slash Commands
 
 | Command | Curated Discord Choices | Billing & Reference |
 |---|---|---|
-| `/aiboom-image` | `Nano Banana 3`, `Nano Banana Pro`, `Seedream 5.5`, `FLUX 3.1`, `FLUX 3 Klein` | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.015`–`$0.11`) |
-| `/aiboom-video` | `Vivix W1.2` (5–15s), `Kling 4.5 Preview` (3–45s), `HappyWan` (2–45s), `MAGI-2` (4–30s) | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.06`–`$1.20`) |
-| `/aiboom-music` | `Suno V6` (2 tracks) | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.072`) |
+| `/aiboom-image` | `Nano Banana 3`, `Nano Banana Pro`, `Seedream 5.5`, `FLUX 3.1`, `FLUX 3 Klein` | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.017`–`$0.12`) |
+| `/aiboom-video` | `Vivix W1.2` (5–15s), `Kling 4.5 Preview` (3–45s), `HappyWan` (2–45s), `MAGI-2` (4–30s) | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.068`–`$1.35`) |
+| `/aiboom-music` | `Suno V6` (2 tracks) | Exact MCP quote in credits confirmed before spend (Web Club ref `$0.081`) |
 | `/aiboom-prices` | Live `aiboom.ai/prices.json` Web Wholesale Club (`$9/mo`) vs Higgsfield Starter (`$19/mo`) / Plus (`$59/mo`) | Free · no token required |
 | `/aiboom-connect` | **Strictly Ephemeral (private)** personal MCP token link, status & unlink | Free · visible only to you |
 
