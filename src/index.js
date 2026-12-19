@@ -489,7 +489,7 @@ export function createInteractionHandler({
                 refCount: validatedImages.length,
               });
           const counts = priceRes.data?.counts || { video: 29, photo: 27, audioTools: 3 };
-          const modelCount = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 59;
+          const modelCount = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 72;
 
           await pendingQuoteStore.save(pendingId, {
             pendingId,

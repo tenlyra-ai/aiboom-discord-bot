@@ -64,7 +64,7 @@ export const VIDEO_MODELS = Object.freeze([
 export const DISCORD_COMMANDS = Object.freeze([
   {
     name: 'aiboom-image',
-    description: 'Quote and generate a 2K image (5 curated models from aiboom 59-model catalog)',
+    description: 'Quote and generate a 2K image (5 curated models from aiboom 72-model catalog)',
     dm_permission: true,
     options: [
       {
@@ -173,7 +173,7 @@ export const DISCORD_COMMANDS = Object.freeze([
   },
   {
     name: 'aiboom-prices',
-    description: 'Show aiboom Web Wholesale Club prices (59 AI models, 60-80% off) vs Higgsfield Plus',
+    description: 'Show aiboom Web Wholesale Club prices (72 AI models, 60-80% off) vs Higgsfield Plus',
     dm_permission: true,
     options: [
       {
@@ -264,7 +264,7 @@ export function buildConfirmComponents(pendingId, credits) {
   ];
 }
 
-export function buildViralFooter({ creditsSpent, webClubUsd = null, modelCount = 59 }) {
+export function buildViralFooter({ creditsSpent, webClubUsd = null, modelCount = 72 }) {
   const creditPart = Number.isFinite(Number(creditsSpent)) ? `${creditsSpent} cr MCP` : 'MCP';
   const clubText = formatUsd(webClubUsd);
   const costPart = clubText ? `${creditPart} · Web Club ${clubText}` : creditPart;
@@ -283,7 +283,7 @@ export function buildGenerationEmbed({
   seconds,
   resolution,
   aspect,
-  modelCount = 59,
+  modelCount = 72,
 }) {
   const safePrompt = escapeDiscordText(prompt, 240);
   const titleMap = {
@@ -383,7 +383,7 @@ export function buildGenerationEmbed({
 
 export function buildPricesEmbed(pricesData, category = 'all', { isFallback = false } = {}) {
   const counts = pricesData?.counts || { video: 29, photo: 27, audioTools: 3 };
-  const totalModels = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 59;
+  const totalModels = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 72;
   const wholesale = Array.isArray(pricesData?.wholesale) ? pricesData.wholesale : [];
   const byId = new Map(wholesale.map((w) => [w.id, w]));
 

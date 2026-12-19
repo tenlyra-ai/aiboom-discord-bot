@@ -1,7 +1,7 @@
 {
   "name": "aiboom-discord-bot",
   "version": "1.0.0",
-  "description": "Official aiboom AI Studio Discord Bot — quote-confirmed MCP generation (billed in MCP credits) across 10 curated models from aiboom's 59-model studio (Web Wholesale Club $9/mo, 60-80% off retail on aiboom.ai).",
+  "description": "Official aiboom AI Studio Discord Bot — quote-confirmed MCP generation (billed in MCP credits) across 10 curated models from aiboom's 72-model studio (Web Wholesale Club $9/mo, 60-80% off retail on aiboom.ai).",
   "type": "module",
   "main": "src/index.js",
   "engines": {

@@ -418,7 +418,7 @@ describe('aiboom-discord-bot slash commands, two-step confirmation & embed limit
     assert.deepEqual(mcpCalls.map((c) => c.name), ['quote', 'start', 'status', 'status']);
     const pub = followUps[1];
     assert.equal(pub.flags, undefined);
-    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 59 AI models (Wholesale Club)');
+    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 72 AI models (Wholesale Club)');
     assert.equal(pub.components[0].components[0].url, TRY_FREE_URL);
   });
 
