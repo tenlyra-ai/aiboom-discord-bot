@@ -1,9 +1,9 @@
 # Official aiboom Discord Bot (`/aiboom-*`)
 
-Generate AI video, 2K images, and Suno V6 music directly in Discord using **10 curated flagship models** from aiboom's **59-model** catalog ([aiboom.ai](https://aiboom.ai/?utm_source=discord&utm_medium=bot)).
+Generate AI video, 2K images, and Suno V6 music directly in Discord using **10 curated flagship models** from aiboom's **72-model** catalog ([aiboom.ai](https://aiboom.ai/?utm_source=discord&utm_medium=bot)).
 
 Every generation requires **explicit two-step quote confirmation** (ephemeral MCP credit quote -> user clicks **Confirm & Generate**), then posts the finished showcase publicly with a viral footer:
-> `Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 59 AI models (Wholesale Club)`
+> `Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 72 AI models (Wholesale Club)`
 > + interactive **[Try Free (45 Credits)]** button.
 
 ## Slash Commands

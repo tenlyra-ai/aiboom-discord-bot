@@ -28,7 +28,7 @@ const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
 export const FALLBACK_PRICES_SNAPSHOT = Object.freeze({
   updatedAt: '2026-12-15T20:40:05.585Z',
   currency: 'USD',
-  counts: { video: 29, photo: 27, audioTools: 3 },
+  counts: { video: 40, photo: 29, audioTools: 3 },
   formula: { channel: 'web', clubMultiplier: 1.2, retailMultiplier: 2.2 },
   plans: [
     { id: 'club-month', tier: 'club', billingCycle: 'monthly', name: 'Wholesale Club', priceUsd: 9, monthlyUsd: 9, capUsd: 25, welcomeBonusUsd: 1 },

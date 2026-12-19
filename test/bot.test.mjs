@@ -418,7 +418,7 @@ describe('aiboom-discord-bot slash commands, two-step confirmation & embed limit
     assert.deepEqual(mcpCalls.map((c) => c.name), ['quote', 'start', 'status', 'status']);
     const pub = followUps[1];
     assert.equal(pub.flags, undefined);
-    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 59 AI models (Wholesale Club)');
+    assert.equal(pub.embeds[0].footer.text, 'Made on aiboom.ai · 25 cr MCP · Web Club $0.068 · 72 AI models (Wholesale Club)');
     assert.equal(pub.components[0].components[0].url, TRY_FREE_URL);
   });
 
@@ -558,4 +558,29 @@ describe('aiboom-discord-bot slash commands, two-step confirmation & embed limit
     });
     assert.equal(res.count, 5);
   });
+});
+
+// Regression (Codex review PR #1): catalog counts must never fall back to the stale 59-model catalog.
+import test2 from 'node:test';
+import assert2 from 'node:assert/strict';
+import * as cmds from '../src/commands.js';
+
+test2('catalog counts default to live 72-model catalog when counts are missing or empty', () => {
+  assert2.deepEqual(cmds.resolveCatalogCounts(undefined), { counts: cmds.DEFAULT_CATALOG_COUNTS, total: 72 });
+  assert2.equal(cmds.resolveCatalogCounts({}).total, 72);
+  assert2.equal(cmds.resolveCatalogCounts({ video: 0, photo: 0, audioTools: 0 }).total, 72);
+  assert2.equal(cmds.resolveCatalogCounts({ video: 41, photo: 30, audioTools: 3 }).total, 74);
+});
+
+test2('/aiboom-prices menu, embed and slash descriptions show current counts and no stale 59/27 or off-retail claim', () => {
+  const prices = cmds.DISCORD_COMMANDS.find((c) => c.name === 'aiboom-prices');
+  const labels = prices.options[0].choices.map((c) => c.name).join(' | ');
+  assert2.match(labels, /Video Models \(40 live\)/);
+  assert2.match(labels, /Image Models \(29 live\)/);
+  for (const c of cmds.DISCORD_COMMANDS) assert2.ok(c.description.length <= 100, `${c.name} description > 100 chars`);
+  const embedJson = JSON.stringify(cmds.buildPricesEmbed({}, 'all'));
+  assert2.match(embedJson, /72 models/);
+  assert2.match(embedJson, /40 on aiboom\.ai/);
+  assert2.match(embedJson, /29 on aiboom\.ai/);
+  assert2.doesNotMatch(embedJson, /59 models|off retail/);
 });
