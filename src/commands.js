@@ -6,6 +6,16 @@ export const MCP_SETUP_URL = 'https://aiboom.ai/?utm_source=discord&utm_medium=b
 
 const DISCORD_BUTTON_URL_MAX = 512;
 
+/** Catalog size fallback (live https://aiboom.ai/prices.json 2026-12-19: 40 video + 29 photo + 3 audio/tools). */
+export const DEFAULT_CATALOG_COUNTS = Object.freeze({ video: 40, photo: 29, audioTools: 3 });
+export const DEFAULT_MODEL_TOTAL = DEFAULT_CATALOG_COUNTS.video + DEFAULT_CATALOG_COUNTS.photo + DEFAULT_CATALOG_COUNTS.audioTools;
+
+export function resolveCatalogCounts(counts) {
+  const c = counts && typeof counts === 'object' ? counts : DEFAULT_CATALOG_COUNTS;
+  const total = Number(c.video || 0) + Number(c.photo || 0) + Number(c.audioTools || 0);
+  return total > 0 ? { counts: c, total } : { counts: DEFAULT_CATALOG_COUNTS, total: DEFAULT_MODEL_TOTAL };
+}
+
 export const IMAGE_MODELS = Object.freeze([
   { name: 'Nano Banana 3 (2K · $0.085 Web Club)', value: 'nano_banana_3', label: 'Nano Banana 3' },
   { name: 'Nano Banana Pro (2K · $0.12 Web Club)', value: 'nano_banana_pro', label: 'Nano Banana Pro' },
@@ -173,7 +183,7 @@ export const DISCORD_COMMANDS = Object.freeze([
   },
   {
     name: 'aiboom-prices',
-    description: 'Show aiboom Web Wholesale Club prices (72 AI models, 60-80% off) vs Higgsfield Plus',
+    description: 'Show aiboom Web Wholesale Club prices (72 AI models, 60-80% cheaper than Higgsfield & Runway)',
     dm_permission: true,
     options: [
       {
@@ -183,8 +193,8 @@ export const DISCORD_COMMANDS = Object.freeze([
         required: false,
         choices: [
           { name: 'All Highlights (Video + Image + Audio)', value: 'all' },
-          { name: 'Video Models (29 live)', value: 'video' },
-          { name: 'Image Models (27 live)', value: 'image' },
+          { name: `Video Models (${DEFAULT_CATALOG_COUNTS.video} live)`, value: 'video' },
+          { name: `Image Models (${DEFAULT_CATALOG_COUNTS.photo} live)`, value: 'image' },
           { name: 'Audio & Tools (Suno V6 + Seed Audio 1.5)', value: 'audio' },
         ],
       },
@@ -264,7 +274,7 @@ export function buildConfirmComponents(pendingId, credits) {
   ];
 }
 
-export function buildViralFooter({ creditsSpent, webClubUsd = null, modelCount = 72 }) {
+export function buildViralFooter({ creditsSpent, webClubUsd = null, modelCount = DEFAULT_MODEL_TOTAL }) {
   const creditPart = Number.isFinite(Number(creditsSpent)) ? `${creditsSpent} cr MCP` : 'MCP';
   const clubText = formatUsd(webClubUsd);
   const costPart = clubText ? `${creditPart} · Web Club ${clubText}` : creditPart;
@@ -283,7 +293,7 @@ export function buildGenerationEmbed({
   seconds,
   resolution,
   aspect,
-  modelCount = 72,
+  modelCount = DEFAULT_MODEL_TOTAL,
 }) {
   const safePrompt = escapeDiscordText(prompt, 240);
   const titleMap = {
@@ -382,8 +392,7 @@ export function buildGenerationEmbed({
 }
 
 export function buildPricesEmbed(pricesData, category = 'all', { isFallback = false } = {}) {
-  const counts = pricesData?.counts || { video: 29, photo: 27, audioTools: 3 };
-  const totalModels = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 72;
+  const { counts, total: totalModels } = resolveCatalogCounts(pricesData?.counts);
   const wholesale = Array.isArray(pricesData?.wholesale) ? pricesData.wholesale : [];
   const byId = new Map(wholesale.map((w) => [w.id, w]));
 
@@ -399,7 +408,7 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
     {
       name: 'Web Wholesale Club vs Higgsfield Plans',
       value: [
-        `**aiboom Wholesale Club:** **$9/mo** ($5.75/mo annual) · **60–80% off retail** on all **${totalModels} models** · 45 free signup credits`,
+        `**aiboom Wholesale Club:** **$9/mo** ($5.75/mo annual) · **60–80% cheaper than Higgsfield & Runway** · all **${totalModels} models** · 45 free signup credits`,
         '**Higgsfield:** Starter starts at **$19/mo** (limited tier); **Plus is $59/mo**',
         '*Note: Discord MCP commands bill in aiboom credits and show exact quote credits before confirmation.*',
       ].join('\n'),
@@ -409,7 +418,7 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
 
   if (category === 'all' || category === 'video') {
     fields.push({
-      name: `Video Models (${counts.video || 29} on aiboom.ai · 4 in Discord)`,
+      name: `Video Models (${counts.video || DEFAULT_CATALOG_COUNTS.video} on aiboom.ai · 4 in Discord)`,
       value: [
         lineOf('vivix_w12', 'Vivix W1.2 (5s 720p)', '$0.068', '$0.11'),
         lineOf('kling45', 'Kling 4.5 Preview (5s 480p)', '$0.33', '$0.54'),
@@ -423,7 +432,7 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
 
   if (category === 'all' || category === 'image') {
     fields.push({
-      name: `Image Models (${counts.photo || 27} on aiboom.ai · 5 in Discord)`,
+      name: `Image Models (${counts.photo || DEFAULT_CATALOG_COUNTS.photo} on aiboom.ai · 5 in Discord)`,
       value: [
         lineOf('nano_banana_3', 'Nano Banana 3 (2K)', '$0.085', '$0.14'),
         lineOf('nano_banana_pro', 'Nano Banana Pro (2K)', '$0.12', '$0.20'),
@@ -453,7 +462,7 @@ export function buildPricesEmbed(pricesData, category = 'all', { isFallback = fa
 
   const embed = {
     title: `aiboom Web Wholesale Pricing · ${totalModels} AI Models`,
-    description: 'Wholesale Club on web offers **60–80% cheaper wholesale rates** with zero expiring credits. Connect privately via `/aiboom-connect`.',
+    description: 'Wholesale Club on web is **60–80% cheaper than Higgsfield & Runway** with zero expiring credits. Connect privately via `/aiboom-connect`.',
     color: 0x111827,
     fields: fields.map((f) => ({ ...f, value: String(f.value ?? '').slice(0, 1024) })),
     footer: {

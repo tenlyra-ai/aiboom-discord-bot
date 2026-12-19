@@ -2,6 +2,7 @@ import { createPublicKey, randomBytes, verify as cryptoVerify } from 'node:crypt
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 import {
+  resolveCatalogCounts,
   buildConfirmComponents,
   buildGenerationEmbed,
   buildPricesEmbed,
@@ -488,8 +489,7 @@ export function createInteractionHandler({
                 resolution: effectiveRes,
                 refCount: validatedImages.length,
               });
-          const counts = priceRes.data?.counts || { video: 29, photo: 27, audioTools: 3 };
-          const modelCount = Number(counts.video || 0) + Number(counts.photo || 0) + Number(counts.audioTools || 0) || 72;
+          const { total: modelCount } = resolveCatalogCounts(priceRes.data?.counts);
 
           await pendingQuoteStore.save(pendingId, {
             pendingId,
